@@ -2,8 +2,8 @@
 //  Exercice 10 (chapitre 11) : le test numerique qui prouve.
 //                                                      *** VERSION SIMULEE ***
 //
-//  Un test SANS TETE : il cree une session sans fenetre (aucun NkWindow, aucun
-//  peripherique graphique), pose une pose de tete scriptee, avance de dix
+//  Un test SANS TETE (headless) : il cree une session sans fenetre (ni fenetre,
+//  ni surface, ni peripherique graphique), pose une pose de tete scriptee, avance de dix
 //  trames, et releve cinq entiers a chaque trame : le numero de trame, l'instant
 //  predit (microsecondes), l'index d'image, x et y de l'oeil gauche (millimetres).
 //
@@ -37,6 +37,7 @@ const long long kMicrosParSeconde = 1000000;
 const int kDemiEcartYeuxMm = 31;               // 62 mm entre les yeux : l'oeil gauche est a -31
 const int kHauteurYeuxMm = 1700;
 const long long kVitesseTeteMmParSeconde = 200;   // la tete avance de 20 cm par seconde
+const bool kSansTete = true;                   // mode headless : aucune fenetre n'est ouverte
 
 // Une configuration : ce que l'on fait varier entre les deux executions.
 struct Configuration {
@@ -140,14 +141,25 @@ private:
     int fautes_ = 0;
 };
 
+// Cree la session sans fenetre du test : c'est la seule creation de session du programme.
+// Le mode sans tete est impose : si on le coupait, il faudrait une fenetre, et le test
+// ne tournerait plus sur une machine sans ecran.
+SessionSansFenetre CreerSessionSansFenetre(const Configuration &config) {
+    return SessionSansFenetre(config);
+}
+
 // Execute le test : dix trames, chacune par le protocole complet.
 int Releve(const Configuration &config, const char *fichier) {
+    if (!kSansTete) {
+        std::fprintf(stderr, "ce test ne tourne qu'en mode sans fenetre\n");
+        return 1;
+    }
     std::FILE *sortie = std::fopen(fichier, "w");
     if (sortie == nullptr) {
         std::fprintf(stderr, "impossible d'ecrire %s\n", fichier);
         return 1;
     }
-    SessionSansFenetre session(config);
+    SessionSansFenetre session = CreerSessionSansFenetre(config);
     for (int i = 0; i < kTrames; ++i) {
         EtatTrame etat;
         long long x = 0;

@@ -24,4 +24,13 @@ Il ne prouve rien sur la duree reelle d'une trame, ni sur la prediction d'un com
 L'instant predit vient d'une formule fixe a 72 Hz. Un vrai runtime le donne a chaque trame, et il varie.
 La pose vient d'un script. Celle d'un casque bouge, et le runtime ne la scripte pas.
 Il ne prouve pas non plus que l'image soit correcte : je n'ai releve que des entiers.
+Ce que le test verifie vraiment aujourd'hui, c'est ma formule : l'horloge a 72 Hz et la pose scriptee. L'accord de l'instant et de la pose n'est donc pas une surprise.
+Si la session venait du moteur, trois parties du test deviendraient un vrai test.
+Le releve : cinq entiers par trame, dans un format fixe, relus ensuite par le programme.
+La comparaison : un ecart par valeur et par trame, avec la regle qu'un ecart d'index n'est pas une erreur.
+La pose scriptee, echantillonnee a l'instant que la session annonce. Ce serait alors la session du moteur qui produirait l'instant et la pose, et non plus ma formule.
+Seule la partie session, horloge et fournisseur de pose, serait remplacee. Le reste du test ne changerait pas.
+L'ecart avec l'enonce reste : je n'ai pas rejoue le test en rendu logiciel.
+Le descripteur du moteur offre pourtant ce choix : NkContextDesc::MakeSoftware, que j'ai lu dans NkContextDesc.h (exercice 8).
+Le faire demanderait une session du moteur lancee sans fenetre, que je ne peux pas creer ici. Je le note comme la prochaine etape.
 Pour prouver davantage, il faudrait le lancer sur un autre backend reel, avec la meme pose scriptee.
