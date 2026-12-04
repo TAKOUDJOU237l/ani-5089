@@ -1,0 +1,5 @@
+Ce qui m'a etonne : [A REMPLIR avec TA scene : ce que tu as vu d'inattendu, ou et quand. Exemple de forme : "sur le mur du fond, un striage vertical regulier, visible a l'arret comme en mouvement". Une phrase courte.]
+
+Le poste que j'ai coupe : [A REMPLIR : le poste soupconne et l'interrupteur utilise. Exemple de forme : "le post-traitement, avec NK_POST=0, sans recompiler, meme pose de camera".]
+
+Ce que la comparaison a montre : [A REMPLIR : ce qui a change entre avec.png et sans.png, puis la cause en une phrase. Conclus sur la cause (le poste), pas sur le symptome (la tache).]
