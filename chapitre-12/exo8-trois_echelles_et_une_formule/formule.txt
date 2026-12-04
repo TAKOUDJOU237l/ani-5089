@@ -1,0 +1,4 @@
+Ma formule : temps GPU en microsecondes = 993 + 988 x (millions de pixels par oeil). Les deux nombres viennent d'une droite ajustee par moindres carres sur les 3 mesures du chapitre 16 (Quest 2, relevees par l'auteur du cours, pas par moi) (echelles 1000 850 700). Le premier nombre, 993, est le cout fixe : il ne se gagne pas en baissant la resolution. Le second, 988, est le cout par million de pixels et par oeil.
+
+Ce qu'elle predit a 0,60 : a l'echelle 0,60 la taille par oeil est 1248 sur 1257, soit 1568736 pixels. Le temps GPU predit vaut 993 + 988 x 1568736 / 1000000 = 2543 microsecondes. C'est un calcul, pas une mesure : je n'ai pas verifie par une quatrieme execution, et je n'ai pas mesure ma propre application : les trois points viennent du livre.
+
