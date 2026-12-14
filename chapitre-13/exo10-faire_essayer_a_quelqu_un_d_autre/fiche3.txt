@@ -5,6 +5,7 @@ Le plus desagreable : La teleportation etait facile a utiliser, mais je devais p
 A quel moment precis : Quand je voulais regarder derriere moi, j'ai du tourner plusieurs fois avant de retrouver la direction souhaitee.
 
 Qui a essaye : un ami proche
+Programme essaye : VR Comfort Simulator, application de realite virtuelle, lancee avec les reglages ci-dessus.
 
 Precautions :
 - Prevenu avant l'essai : Je lui ai explique qu'il allait essayer l'application et qu'il pouvait arreter a tout moment sans avoir a se justifier.

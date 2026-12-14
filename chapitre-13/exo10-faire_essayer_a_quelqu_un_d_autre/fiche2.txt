@@ -5,7 +5,7 @@ Le plus desagreable : Au debut, j'avais un peu de mal a controler le deplacement
 A quel moment precis : Quand j'avancais avec le joystick et que je voulais tourner en meme temps pour contourner un obstacle.
 
 Qui a essaye : un camarade de promotion
-
+Programme essaye : VR Comfort Simulator, application de realite virtuelle, lancee avec les reglages ci-dessus.
 Precautions :
 - Prevenu avant l'essai : Je lui ai presente rapidement le fonctionnement de l'application et je lui ai precise qu'il pouvait interrompre l'experience quand il le souhaitait, sans devoir donner de raison.
 - Pendant l'essai : Je suis reste a proximite pendant toute l'experience. J'ai verifie que rien ne pouvait le gener autour de son espace de jeu.
