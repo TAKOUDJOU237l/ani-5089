@@ -4,3 +4,9 @@ Note de 1 a 10 : 7/10
 Le plus desagreable : Au debut, j'avais un peu de mal a controler le deplacement. Je trouvais aussi que les changements de direction etaient un peu brusques.
 A quel moment precis : Quand j'avancais avec le joystick et que je voulais tourner en meme temps pour contourner un obstacle.
 
+Qui a essaye : un camarade de promotion
+
+Precautions :
+- Prevenu avant l'essai : Je lui ai presente rapidement le fonctionnement de l'application et je lui ai precise qu'il pouvait interrompre l'experience quand il le souhaitait, sans devoir donner de raison.
+- Pendant l'essai : Je suis reste a proximite pendant toute l'experience. J'ai verifie que rien ne pouvait le gener autour de son espace de jeu.
+- Fin de l'essai : L'essai s'est termine normalement. Je lui ai demande comment il se sentait apres et il n'a signale aucun malaise.

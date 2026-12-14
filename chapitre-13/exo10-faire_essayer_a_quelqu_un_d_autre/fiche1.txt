@@ -1,6 +1,12 @@
-Reglages choisis : Deplacement continu, rotation par crans, angle de 30 degres, vignettage active.
+Reglages choisis : Deplacement continu, rotation par crans (a-coups), angle de 30 degres, vignettage active.
 Duree de l'essai : 4 minutes 20 secondes.
 Note de 1 a 10 : 7/10
-Le plus desagreable : Le deplacement continu est difficile a controler au debut.
-A quel moment precis : Lorsque j'avance avec le joystick tout en essayant de contourner un obstacle dans la scene.
+Le plus desagreable : Le controle du deplacement continu au debut de l'experience.
+A quel moment precis : Lors du deplacement avec le joystick, tout en essayant de contourner un obstacle. La maitrise du deplacement etait difficile au debut.
 
+Qui a essaye : un aine academique .
+
+Precautions :
+- Prevenu avant l'essai : Je lui ai presente le fonctionnement de l'application, explique les commandes de deplacement et de rotation, montre le joystick et precise qu'il pouvait arreter a tout moment en cas d'inconfort.
+- Pendant l'essai : Je suis reste a proximite, j'ai verifie que l'espace autour de lui etait degage et j'ai observe ses reactions. Je lui ai rappele qu'il pouvait faire une pause.
+- Fin de l'essai : l'essai se termine normalement et avec quelques signe de malaise
