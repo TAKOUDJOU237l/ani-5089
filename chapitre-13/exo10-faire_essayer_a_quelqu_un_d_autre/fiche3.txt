@@ -1,5 +1,6 @@
-Reglages choisis : 
-Duree de l'essai : 
-Note de 1 a 10 : 
-Le plus desagreable : 
-A quel moment precis : 
+Reglages choisis : Teleportation, rotation par crans, angle de 30 degres, vignettage desactive.
+Duree de l'essai : 5 minutes 10 secondes.
+Note de 1 a 10 : 8/10
+Le plus desagreable : La teleportation etait facile a utiliser, mais je devais parfois faire plusieurs rotations pour trouver la bonne direction.
+A quel moment precis : Quand je voulais regarder derriere moi, j'ai du tourner plusieurs fois avant de retrouver la direction souhaitee.
+

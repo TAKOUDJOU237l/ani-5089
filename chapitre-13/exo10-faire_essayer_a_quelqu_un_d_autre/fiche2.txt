@@ -1,5 +1,6 @@
-Reglages choisis : 
-Duree de l'essai : 
-Note de 1 a 10 : 
-Le plus desagreable : 
-A quel moment precis : 
+Reglages choisis : Deplacement continu, rotation par crans, angle de 45 degres, vignettage active.
+Duree de l'essai : 4 minutes 35 secondes.
+Note de 1 a 10 : 7/10
+Le plus desagreable : Au debut, j'avais un peu de mal a controler le deplacement. Je trouvais aussi que les changements de direction etaient un peu brusques.
+A quel moment precis : Quand j'avancais avec le joystick et que je voulais tourner en meme temps pour contourner un obstacle.
+
