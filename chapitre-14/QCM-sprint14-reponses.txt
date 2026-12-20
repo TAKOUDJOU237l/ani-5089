@@ -1,0 +1,10 @@
+1. Parce qu'elle fuit sous le regard
+2. Le corps : l'information suit la position, pas l'orientation de la tete
+3. Environ 26 millimetres, soit un degre
+4. Il fatigue les yeux
+5. Environ cent
+6. La pose de visee, AIM_POSE
+7. Poser la position de l'auditeur et son orientation, avec l'avant ET le haut
+8. Non : ce son n'a pas de source
+9. Parce qu'un seul rayon fait tout ou rien
+10. A proteger l'oreille de pres
