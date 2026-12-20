@@ -3,12 +3,26 @@
 //   ./auditeur            ecrit panoramique.txt et occlusion.txt
 //   ./auditeur --oubli    meme banc SANS poser l'orientation de l'auditeur : panoramique-oubli.txt
 //
-// IMPORTANT : ce banc n'emploie pas le mixeur de NKAudio. Les gains sont calcules ici, par ma propre
-// loi (panoramique a puissance constante, attenuation en un sur d avec distance minimale de 1 m,
-// passe-bas derriere la tete = -30 % de volume au maximum). Ils different donc de l'exemple de l'enonce.
+// DEUX FACONS DE LE COMPILER
+//  1) sans NKAudio (commande ci-dessus) : le banc calcule les gains par ma propre loi (panoramique a
+//     puissance constante, attenuation en un sur d avec distance minimale de 1 m, derriere la tete = -30 %
+//     de volume au maximum) et ecrit les deux fichiers .txt. C'est ce qui produit panoramique.txt et
+//     occlusion.txt, et ces gains different donc de l'exemple de l'enonce.
+//  2) avec le vrai moteur (-DAVEC_NKAUDIO, kit R3D) : a chaque image, la position de l'auditeur (avec le
+//     decalage de monde) et son orientation (avant ET haut) sont poses sur AudioEngine, et l'occlusion est
+//     donnee a la source avec SetSourceOcclusion. `./auditeur --ecoute` joue alors un bruit blanc fixe a
+//     1,50 m sur la droite pendant que la tete fait son tour : on ENTEND le son passer de la droite a la
+//     gauche. Les .txt viennent toujours du banc (le moteur ne rend pas ses gains lisibles).
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#ifdef AVEC_NKAUDIO
+#include <chrono>
+#include <thread>
+#include "NKAudio/NkAudio.h"
+using namespace nkentseu;
+using namespace nkentseu::audio;
+#endif
 
 struct Vec3 {
     float x, y, z;
@@ -44,8 +58,16 @@ struct PiloteAudio {
 // A CHAQUE IMAGE : la position, puis l'orientation avec l'avant ET le haut.
 // Le decalage de monde (chapitre 17) est ajoute a la position : l'auditeur est dans le monde, comme les mains.
 void MettreAJourLAuditeur(PiloteAudio& audio, const PoseTete& lue, Vec3 decalageDeMonde, bool oublierOrientation) {
-    audio.PoserPosition(lue.position + decalageDeMonde);
+    const Vec3 p = lue.position + decalageDeMonde;
+    audio.PoserPosition(p);
     if (!oublierOrientation) audio.PoserOrientation(lue.avant, lue.haut);
+#ifdef AVEC_NKAUDIO
+    // Le VRAI moteur : la meme position et la meme orientation, chaque image.
+    AudioEngine& moteur = AudioEngine::Instance();
+    moteur.SetListenerPosition(p.x, p.y, p.z);
+    if (!oublierOrientation)
+        moteur.SetListenerOrientation(lue.avant.x, lue.avant.y, lue.avant.z, lue.haut.x, lue.haut.y, lue.haut.z);
+#endif
 }
 
 // Pose de la tete pour un lacet (degres, positif = vers la gauche) : avant = (-sin, 0, -cos), haut = +Y.
@@ -96,8 +118,61 @@ static bool RayonBloque(P2 source, P2 cible) {
            SegmentsSeCroisent(source, cible, murDroit1, murDroit2);
 }
 
+#ifdef AVEC_NKAUDIO
+// Ecoute : une source de bruit blanc immobile a 1,50 m sur la droite ; la tete tourne, un pas toutes les 2 s,
+// puis le mur s'interpose et on donne au moteur l'occlusion (volume ET passe-bas) a chaque position.
+static int Ecouter(bool oubli) {
+    AudioEngineConfig cfg;
+    cfg.enableHrtf = false;
+    AudioEngine& moteur = AudioEngine::Instance();
+    if (!moteur.Initialize(cfg)) {
+        std::printf("NKAudio : initialisation impossible (pas de peripherique audio ?)\n");
+        return 1;
+    }
+    AudioSample bruit = AudioGenerator::GenerateNoise(3.0f, WaveformType::NOISE_WHITE);
+    VoiceParams vp;
+    vp.looping = true;
+    vp.source3d.positional = true;  // une source qui existe dans le monde : on la spatialise
+    vp.source3d.position[0] = 1.5f;
+    vp.source3d.position[1] = 0.f;
+    vp.source3d.position[2] = 0.f;
+    vp.source3d.minDistance = 1.0f;  // pas d'attenuation en dessous de 1 m
+    vp.source3d.attenuationModel = AttenuationModel::INVERSE;
+    AudioHandle voix = moteur.Play(bruit, vp);
+
+    PiloteAudio audio;
+    for (int lacet = 0; lacet < 360; lacet += 45) {
+        MettreAJourLAuditeur(audio, PoseDuLacet((float)lacet), {0.f, 0.f, 0.f}, oubli);
+        std::printf("ecoute : lacet %d\n", lacet);
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+    }
+    // le mur : l'auditeur longe le mur, trois rayons (voir RayonBloque) donnent l'occlusion en [0..1]
+    MettreAJourLAuditeur(audio, PoseDuLacet(0.f), {0.f, 0.f, 0.f}, oubli);
+    const P2 src = {1500.f, 0.f};
+    const float positionsZ[6] = {0.f, 200.f, 400.f, 600.f, 800.f, 1000.f};
+    const float decalages[3] = {-300.f, 0.f, 300.f};
+    for (int i = 0; i < 6; ++i) {
+        int bloques = 0;
+        for (float d : decalages)
+            if (RayonBloque(src, {0.f, positionsZ[i] + d})) ++bloques;
+        const float occlusion = bloques / 3.0f;
+        moteur.SetSourceOcclusion(voix, occlusion);  // le moteur baisse le volume ET coupe les aigus
+        std::printf("ecoute : position %d, occlusion %.3f\n", i + 1, (double)occlusion);
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+    }
+    moteur.Stop(voix);
+    AudioLoader::Free(bruit);
+    moteur.Shutdown();
+    return 0;
+}
+#endif
+
 int main(int argc, char** argv) {
     const bool oubli = (argc > 1 && std::strcmp(argv[1], "--oubli") == 0);
+#ifdef AVEC_NKAUDIO
+    if (argc > 1 && std::strcmp(argv[1], "--ecoute") == 0) return Ecouter(false);
+    if (argc > 1 && std::strcmp(argv[1], "--ecoute-oubli") == 0) return Ecouter(true);
+#endif
     const Vec3 source = {1.5f, 0.f, 0.f};  // immobile, a 1,50 m sur la droite
 
     // 1) le panoramique : huit lacets, de 0 a 315 par pas de 45
