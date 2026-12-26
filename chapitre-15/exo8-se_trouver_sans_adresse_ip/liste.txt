@@ -1,0 +1,2 @@
+hote : kenne-pc, port : 7777, age : 784
+hote : kenne-pc-2, port : 7777, age : 705

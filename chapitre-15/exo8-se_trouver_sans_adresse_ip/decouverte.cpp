@@ -150,13 +150,17 @@ static int Client(int argc, char **argv) {
     std::vector<Connu> liste;
     const Horloge::time_point debut = Horloge::now();
     long long dernierAffichage = 0;
-    bool manuelEnvoye = false;
+    long long dernierManuel = -1000000;
     while (MsDepuis(debut) < duree) {
-        if (manuel && !manuelEnvoye) { // secours : on parle directement a l'adresse saisie
+        if (manuel != nullptr && MsDepuis(debut) - dernierManuel >= 1000) {
+            // secours : on parle directement a l'adresse saisie, une demande par seconde
             sockaddr_in a;
-            if (!Adresse(manuel, kPortJeu, a)) { std::fprintf(stderr, "adresse manuelle invalide\n"); return 1; }
-            sendto(s, "VR15?", 5, 0, (sockaddr *)&a, sizeof(a)); // depuis le socket de balise : la reponse y revient
-            manuelEnvoye = true;
+            if (!Adresse(manuel, kPortJeu, a)) {
+                std::fprintf(stderr, "adresse manuelle invalide\n");
+                return 1;
+            }
+            sendto(s, "VR15?", 5, 0, (sockaddr *)&a, sizeof(a));  // la reponse revient sur ce socket
+            dernierManuel = MsDepuis(debut);
         }
         std::string texte;
         sockaddr_in de;
