@@ -1,0 +1,21 @@
+# Projet de l'exercice 9 (sprint 15) : meme principe que vr42.jenga, un seul fichier source.
+from Jenga import *
+
+with workspace("Participant", location="."):
+    configurations(["Debug", "Release"])
+    loadkit("R3D")
+    with project("Participant"):
+        consoleapp()
+        language("C++")
+        cppdialect("C++17")
+        location(".")
+        files(["participant.cpp"])
+        user3d()
+        # Winsock (UDP) : si cette fonction n'existe pas dans votre Jenga, le programme garde la directive
+        # "#pragma comment(lib, ws2_32)" ; sinon dites-moi l'erreur de liaison.
+        try:
+            links(["ws2_32"])
+        except Exception:
+            pass
+        with filter("system:Windows"):
+            usetoolchain("llvm-mingw")
