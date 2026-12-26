@@ -9,3 +9,6 @@ Entre deux paquets recus, j'interpole : lineairement pour la position, spherique
 
 Remarque sur mes releves :
 Je n'ai qu'un seul ordinateur : les deux participants sont deux instances de mon programme sur la meme machine, qui s'echangent leurs poses en UDP sur 127.0.0.1. Le mouvement de la main n'est pas celui d'une vraie personne : j'ai lance le participant qui envoie avec l'option --balade, qui fait un va-et-vient de 80 cm en 3 secondes de sa main droite (mouvement scripte). saccade.png montre la fenetre de l'autre participant avec l'envoi ralenti a 2 par seconde (--cadence 2), sans interpolation (--sans-interpolation), et la trace (--trace) : une petite croix blanche a chaque position reellement affichee de la main.
+
+Programme qui a produit interpolation.txt et saccade.png :
+C est participant.cpp, dans ce dossier (il compile avec winsock, lien ws2_32). Options utilisees : --moi 1 --vers 2 --balade --cadence 2 pour celui qui envoie, --moi 2 --vers 1 --sans-interpolation --trace pour celui qui regarde (saccade.png). interpolation.txt vient de l option --releve de ce programme (24 images consecutives). banc.cpp ecrit lui aussi un fichier interpolation.txt, mais c est une petite demonstration calculee du glissement : le fichier rendu ici est le releve du programme participant, pas la sortie de banc.cpp.
