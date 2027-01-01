@@ -1,0 +1,3 @@
+OK configuration Release
+ARRET sans cle : aucune cle de signature donnee ou fichier introuvable
+Rien n'a ete fait.

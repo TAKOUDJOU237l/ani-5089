@@ -1,0 +1,5 @@
+OK configuration Release
+OK cle donnee
+OK cle hors du depot
+ARRET aucun appareil : rien n'est branche
+Rien n'a ete fait.

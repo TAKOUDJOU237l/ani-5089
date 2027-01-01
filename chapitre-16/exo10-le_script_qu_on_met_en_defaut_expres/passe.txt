@@ -1,0 +1,7 @@
+OK configuration Release
+OK cle donnee
+OK cle hors du depot
+OK un appareil : R58M123ABCD
+REMARQUE journal de portage absent : journal-portage.md
+PASSE
+Rien n'a ete fait : mode par defaut. Pour livrer, relancez avec --livrer-pour-de-vrai

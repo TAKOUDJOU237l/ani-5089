@@ -1,0 +1,30 @@
+Sprint 16 - exercices 8, 9, 10 : ce que tu dois lancer toi-meme
+
+(Ce dossier "outils" n'est PAS un dossier d'exercice : ne le deposes pas a la place d'un exo.)
+
+EXO 8  - il manque apercu.png et pose.png
+  1. Copie exo8-.../outil.cpp dans le src/ du projet Jenga de ton exercice "saisie" (retire ou
+     renomme l'ancien fichier : il ne peut y avoir qu'un seul nkmain).
+  2. jenga build --config Release ; lance le programme depuis le dossier de travail.
+  3. Il ecrit apercu.png (image 50) et pose.png (image 100) + journal-outil.txt.
+  4. Verifie la ligne "[Sim] mur 1 : (-100, -50) -> (70, 40) cm" dans la console.
+  5. Copie apercu.png et pose.png dans exo8-.../ .
+  Facultatif : $env:OUTIL_SANS_AIMANT="1" puis relance -> apercu-libre.png / pose-libre.png
+  (mur (-104, -52) -> (73, 38)) : a comparer, NE PAS deposer dans l'exo.
+
+EXO 9  - il manque avant.png et apres.png
+  1. Copie outils/exo9_banc.cpp, outils/exo9_scenario.h ET exo9-.../historique.h dans le meme
+     dossier src/ (remplace le fichier de l'exo 8).
+  2. Build, lance : il ecrit journal.txt (16 lignes), avant.png (image 55), apres.png (image 85).
+  3. Compare journal.txt avec celui du dossier (il doit etre identique) et copie journal.txt,
+     avant.png, apres.png dans exo9-.../ .
+  4. Pour voir ce qu'il se passe sans vider la pile de refaire : dans historique.h, mets en
+     commentaire "defaites.clear();" dans Enregistrer, relance, regarde le journal, PUIS remets la ligne.
+
+EXO 10 - les quatre sorties sont deja generees, mais refais-les TOI-MEME
+  1. Depuis le dossier chapitre-16 :
+        python outils/exo10/rejouer.py exo10-le_script_qu_on_met_en_defaut_expres
+  2. Pour voir l'erreur racontee dans reponse.txt, lance toi-meme :
+        python outils/exo10/premiere_version_livrer.py outils/exo10/adb_un.txt        (1)
+        python outils/exo10/premiere_version_livrer.py outils/exo10/adb_couleur.txt   (2 : faux !)
+     puis : python exo10-.../livrer.py --config Release --cle <un fichier> --appareils-fichier outils/exo10/adb_couleur.txt

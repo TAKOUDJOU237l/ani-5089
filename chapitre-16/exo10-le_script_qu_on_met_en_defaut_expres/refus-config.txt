@@ -1,0 +1,2 @@
+ARRET configuration : Debug au lieu de Release
+Rien n'a ete fait.
