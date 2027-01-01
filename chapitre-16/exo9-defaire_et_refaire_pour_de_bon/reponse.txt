@@ -1,0 +1,8 @@
+Pourquoi ma commande porte l'etat d'avant :
+Annuler ne peut pas deviner ce qu'il y avait avant. Pour un deplacement il faut l'ancienne position ; pour une suppression il faut l'element entier, avec son identifiant et sa place dans la liste. Ma commande garde donc l'element d'avant et l'element d'apres. Annuler remet l'etat d'avant, refaire remet l'etat d'apres, et je n'ai pas a ecrire une fonction inverse pour chaque action : poser, deplacer et supprimer passent par la meme fonction Appliquer. Un ajout annule supprime bien l'element, parce que son etat d'avant est "absent".
+
+Ce qui arrive si je ne vide pas la pile de refaire :
+J'ai lance mon scenario avec la ligne qui vide la pile retiree. Apres l'action 10 (un nouveau mur pose), le journal montrait defaites : 2 au lieu de defaites : 0, et le REFAIRE suivant, qui doit etre refuse, a reussi : il a rejoue un deplacement de l'ancienne histoire, celle qu'on avait abandonnee en posant le nouveau mur (faites passe de 4 a 5). Le monde contenait alors une action qui n'avait jamais eu lieu dans la suite actuelle des actions. Avec la ligne remise, le journal dit REFAIRE_REFUSE et defaites : 0.
+
+Une action que j'ai eu du mal a annuler :
+SUPPRIMER. Elle fait deux choses a la fois : elle retire l'element et elle fait disparaitre tout ce qui le decrit. Pour l'annuler il faut tout avoir garde : les deux coins, l'identifiant (qui ne doit pas changer, sinon les commandes qui le citent ne le retrouvent plus) et sa place dans la liste. Ne garder que l'identifiant ne suffirait pas a recreer l'element. La commande porte donc l'element complet et son index. A comparer avec POSER, dont l'etat d'avant est simplement "absent" : elle s'annule sans effort.

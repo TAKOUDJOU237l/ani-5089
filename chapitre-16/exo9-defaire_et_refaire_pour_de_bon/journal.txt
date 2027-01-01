@@ -1,0 +1,16 @@
+action : POSER, elements : 1, faites : 1, defaites : 0
+action : POSER, elements : 2, faites : 2, defaites : 0
+action : POSER, elements : 3, faites : 3, defaites : 0
+action : DEPLACER, elements : 3, faites : 4, defaites : 0
+action : SUPPRIMER, elements : 2, faites : 5, defaites : 0
+action : ANNULER, elements : 3, faites : 4, defaites : 1
+action : ANNULER, elements : 3, faites : 3, defaites : 2
+action : ANNULER, elements : 2, faites : 2, defaites : 3
+action : REFAIRE, elements : 3, faites : 3, defaites : 2
+action : POSER, elements : 4, faites : 4, defaites : 0
+action : REFAIRE_REFUSE, elements : 4, faites : 4, defaites : 0
+action : ANNULER, elements : 3, faites : 3, defaites : 1
+action : ANNULER, elements : 2, faites : 2, defaites : 2
+action : ANNULER, elements : 1, faites : 1, defaites : 3
+action : ANNULER, elements : 0, faites : 0, defaites : 4
+action : ANNULER_REFUSE, elements : 0, faites : 0, defaites : 4
